@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import { BotaoAvaliacao, ModalAvaliacao } from "@/components/avaliacao";
 import ModalExcluirLoja from "@/components/loja/ModalExcluirLoja";
 import ModalLoja from "@/components/loja/ModalLoja";
+import ProdutosDaLoja from "@/components/loja/ProdutosDaLoja";
 import CardAvaliacao from "@/components/perfil/CardAvaliacao";
 import { getMe } from "@/services/authService";
 import {
@@ -236,6 +237,12 @@ export default function PaginaLoja({ id }: { id: number }) {
           </ul>
         )}
       </div>
+
+      {loja && (
+        <div className="px-4 pb-16 md:px-16">
+          <ProdutosDaLoja lojaId={loja.id} nomeLoja={loja.nome} />
+        </div>
+      )}
 
       {modalAvaliacaoAberto && loja && (
         <ModalAvaliacao
