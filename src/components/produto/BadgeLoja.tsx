@@ -6,16 +6,17 @@ interface BadgeLojaProps {
   comLink?: boolean;
 }
 
-// Círculo com o logo/sticker da loja no canto superior das imagens de produto.
-// Fundo branco circular com sombra leve, conforme o design de Categoria Específica.
+// Círculo com a foto de perfil (logo) da loja no canto superior das imagens de produto.
+// Sem logo, usa o sticker da categoria; sem nenhum dos dois, a inicial do nome.
 export default function BadgeLoja({ loja, tamanho = "md", comLink = false }: BadgeLojaProps) {
   const dimensao =
     tamanho === "lg" ? "h-20 w-20 text-2xl" : tamanho === "sm" ? "h-8 w-8 text-xs" : "h-11 w-11 text-sm";
 
-  const imagemSrc = loja.stickerUrl || loja.logoUrl;
-
-  const conteudo = imagemSrc ? (
-    <img src={imagemSrc} alt={`Logo da ${loja.nome}`} className="h-full w-full object-contain p-1" />
+  // O logo é uma foto: preenche o círculo. O sticker é um ícone: fica inteiro, com respiro.
+  const conteudo = loja.logoUrl ? (
+    <img src={loja.logoUrl} alt={`Logo da ${loja.nome}`} className="h-full w-full object-cover" />
+  ) : loja.stickerUrl ? (
+    <img src={loja.stickerUrl} alt={`Logo da ${loja.nome}`} className="h-full w-full object-contain p-1" />
   ) : (
     <span className="font-bold uppercase text-[#6A38F3]">{loja.nome.charAt(0)}</span>
   );
